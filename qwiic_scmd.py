@@ -378,6 +378,7 @@ class QwiicScmd(object):
         if motorNum < 34:
             driveValue = (level * direction) + (level * (direction - 1)) # set to 1/2 drive if direction = 1 or -1/2 drive if direction = 0 (level * direction)
             driveValue += 128
+            driveValue = max(0, min(driveValue, 255)) # the register is one byte: 256 would be sent as 0, which is full reverse
             self._i2c.writeByte(self.address, self.SCMD_MA_DRIVE + motorNum, driveValue)
 
 
